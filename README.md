@@ -4,6 +4,12 @@
 <!-- TODO fill in resource name in link to product documentation -->
 Terraform module for [Resource name](https://example.com).
 
+The module writes its connection string to the environment-level HashiCorp
+Vault path by default. Set `write_vault_secret = false` for an application that
+stores its connection string elsewhere. This leaves
+`vault_app_insights_path` as `null`. Existing Vault resources are moved to the
+indexed Terraform address without being recreated.
+
 ## Example
 
 <!-- todo update module name
@@ -59,6 +65,7 @@ module "todo_resource_name" {
 | <a name="input_private_connectivity"></a> [private\_connectivity](#input\_private\_connectivity) | n/a | <pre>object({<br/>    subnet_id      = string<br/>    scope_name     = optional(string)<br/>    scope_rg_name  = optional(string)<br/>    existing_scope = optional(bool, false)<br/>    ingestion_mode = optional(string, "Open")<br/>    query_mode     = optional(string, "Open")<br/>    dns_zone_ids   = optional(list(string), [])<br/>  })</pre> | `null` | no |
 | <a name="input_resource_group"></a> [resource\_group](#input\_resource\_group) | Defines the resource group to deploy resources into. If `existing` is set to true, the module will use the existing resource group with the specified name. | <pre>object({<br/>    name     = string<br/>    existing = optional(bool, false)<br/>  })</pre> | n/a | yes |
 | <a name="input_tags"></a> [tags](#input\_tags) | Map of tags to apply to all resources. | `map(string)` | `{}` | no |
+| <a name="input_write_vault_secret"></a> [write\_vault\_secret](#input\_write\_vault\_secret) | Whether to write the Application Insights connection string to the environment-level HashiCorp Vault path. | `bool` | `true` | no |
 
 ## Outputs
 
@@ -68,6 +75,7 @@ module "todo_resource_name" {
 | <a name="output_connection_string"></a> [connection\_string](#output\_connection\_string) | n/a |
 | <a name="output_instrumentation_key"></a> [instrumentation\_key](#output\_instrumentation\_key) | n/a |
 | <a name="output_log_analytics_workspace_id"></a> [log\_analytics\_workspace\_id](#output\_log\_analytics\_workspace\_id) | n/a |
+| <a name="output_vault_app_insights_path"></a> [vault\_app\_insights\_path](#output\_vault\_app\_insights\_path) | The path where the Application Insights secret was written, or null when the Vault write is disabled. |
 <!-- END_TF_DOCS -->
 
 ## Contributing

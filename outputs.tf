@@ -15,6 +15,6 @@ output "log_analytics_workspace_id" {
 }
 
 output "vault_app_insights_path" {
-  description = "The path where the Application Insights secret was written."
-  value       = vault_generic_secret.app_insights_conn_string.path
+  description = "The path where the Application Insights secret was written, or null when the Vault write is disabled."
+  value       = var.write_vault_secret ? vault_generic_secret.app_insights_conn_string[0].path : null
 }
