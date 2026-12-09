@@ -46,6 +46,12 @@ variable "app_insights_name" {
   description = "Name of the app insights resource."
 }
 
+variable "write_vault_secret" {
+  type        = bool
+  description = "Whether to write the Application Insights connection string to the environment-level HashiCorp Vault path."
+  default     = true
+}
+
 variable "app_insights_type" {
   type        = string
   description = "The type of app insights resource. See https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/application_insights#application_type-1 for valid values"
